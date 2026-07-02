@@ -11,8 +11,7 @@ jobs:
     permissions:
       id-token: write   # Required for NuGet Trusted Publishing (OIDC)
       contents: read
-    env:
-      NUGET_USERNAME: Screaminlean
+    
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -31,29 +30,14 @@ jobs:
       - name: Pack
         run: dotnet pack FiixCmms.Client/FiixCmms.Client.csproj -c Release --no-build -o ./artifacts
 
-      - name: Get NuGet Trusted Publishing token
-        id: nuget-token
+      # --- This replaces your entire manual curl script ---
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        with:
+          user: Screaminlean  # Your literal nuget.org username (not email)
+
+      - name: Publish to NuGet.org
         run: |
-          # Fetch GitHub OIDC JWT (audience must match what NuGet expects)
-          OIDC_TOKEN=$(curl -sS \
-            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=api://AzureADTokenExchange" \
-            | jq -r '.value')
-
-          # Exchange for a short-lived NuGet API key via the Gallery token endpoint
-          # Endpoint: POST https://www.nuget.org/api/v2/token
-          # Authorization: Bearer <github-oidc-jwt>
-          # Body: { "Username": "<nuget-account>", "TokenType": "ApiKey" }
-          # Response: { "apiKey": "<short-lived-key>", ... }
-          NUGET_TOKEN=$(curl -sS -X POST "https://www.nuget.org/api/v2/token" \
-            -H "Authorization: Bearer $OIDC_TOKEN" \
-            -H "Content-Type: application/json" \
-            -d "{\"Username\":\"$NUGET_USERNAME\",\"TokenType\":\"ApiKey\"}" \
-            | jq -r '.apiKey')
-
-          echo "token=$NUGET_TOKEN" >> "$GITHUB_OUTPUT"
-
-      - name: Publish to NuGet.org (Trusted Publishing)
-        run: dotnet nuget push ./artifacts/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.nuget-token.outputs.token }}
-
-
+          dotnet nuget push "./artifacts/*.nupkg" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
