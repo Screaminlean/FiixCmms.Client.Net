@@ -13,6 +13,7 @@ A .NET 10 client library for interacting with the [Fiix CMMS API](https://fiixla
 - ✅ **Async/await** — All I/O operations are async; no blocking wrappers
 - ✅ **HMAC SHA256 authentication** — Request signing built in
 - ✅ **Throttle handling** — Automatic retry on 429 responses
+- ✅ **Cancellation** — All async methods accept `CancellationToken`
 - ✅ **Nullable reference types** — Full .NET nullable support
 - ✅ **.NET 10** — Targets the latest .NET version
 
@@ -291,6 +292,41 @@ var client = new FiixCmmsClient(credentials, baseUri)
 	MaxWaitOnThrottleMs = 10000 // default: 5000ms
 };
 ```
+
+### Cancellation
+
+All async methods accept an optional `CancellationToken`. Pass one to support cancel buttons, request timeouts, or application shutdown:
+
+```csharp
+// WPF / UI — cancel button
+var cts = new CancellationTokenSource();
+cancelButton.Click += (_, _) => cts.Cancel();
+
+var response = await client.FindAsync(request, cts.Token);
+
+if (response.Error != null)
+{
+    if (response.Error.Leg == "CLIENT_REQUEST_CANCELLED")
+        Console.WriteLine("Request was cancelled.");
+    else if (response.Error.Leg == "CLIENT_REQUEST_SEND_OR_RECEIVE")
+        Console.WriteLine("Request timed out.");
+}
+```
+
+```csharp
+// Timeout — cancel after 10 seconds
+using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+var response = await client.FindAsync(request, cts.Token);
+```
+
+Cancellation is reflected in `response.Error.Leg`:
+
+| `Leg` value | Meaning |
+|-------------|----------|
+| `CLIENT_REQUEST_CANCELLED` | `CancellationToken` was signalled by the caller |
+| `CLIENT_REQUEST_SEND_OR_RECEIVE` | `HttpClient` timeout (no token, or token not yet cancelled) |
+
+Cancellation never throws — it always returns a response with `Error` set, so existing error-checking code works unchanged.
 
 ## Error Handling
 

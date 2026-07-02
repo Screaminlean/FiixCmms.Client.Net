@@ -328,7 +328,7 @@ public class FiixCmmsClient
                         }
                     };
                 }
-                catch (TaskCanceledException ex)
+                catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
                 {
                     return new TResponse
                     {
@@ -336,7 +336,19 @@ public class FiixCmmsClient
                         {
                             Leg = "CLIENT_REQUEST_SEND_OR_RECEIVE",
                             Code = -1,
-                            Message = $"Request timeout or cancelled: {ex.Message}"
+                            Message = $"Request timed out: {ex.Message}"
+                        }
+                    };
+                }
+                catch (OperationCanceledException)
+                {
+                    return new TResponse
+                    {
+                        Error = new ApiError
+                        {
+                            Leg = "CLIENT_REQUEST_CANCELLED",
+                            Code = -1,
+                            Message = "Request was cancelled."
                         }
                     };
                 }

@@ -39,6 +39,7 @@ A .NET 10 client library for the [Fiix CMMS API](https://fiixlabs.github.io/api-
 | **CRUD**   | ✅ 100%  | Add, Find, FindById, Change, Remove |
 | **RPC**    | ✅ 100%  | All 18 documented methods |
 | **Batch**  | ✅ 100%  | Atomic multi-operation execution |
+| **Cancellation** | ✅ | All async methods accept `CancellationToken` |
 
 ---
 
@@ -441,6 +442,36 @@ var response = await client.BatchAsync(batch);
 - Recommended batch size: 10–50 operations
 - Split unrelated operations into separate batches to limit rollback scope
 - Track response ordering — responses match request order exactly
+
+---
+
+## Cancellation
+
+All async methods accept an optional `CancellationToken` as their last parameter — fully compatible with WPF cancel buttons, `CancellationTokenSource` timeouts, and ASP.NET request lifetimes.
+
+```csharp
+// Cancel button in WPF
+var cts = new CancellationTokenSource();
+cancelButton.Click += (_, _) => cts.Cancel();
+
+var response = await client.FindAsync(request, cts.Token);
+
+if (response.Error?.Leg == "CLIENT_REQUEST_CANCELLED")
+    statusBar.Text = "Search cancelled.";
+```
+
+```csharp
+// Timeout after 10 seconds
+using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+var response = await client.BatchAsync(batch, cts.Token);
+```
+
+Cancellation is surfaced through the standard `response.Error` — it never throws, so existing error-handling code requires no changes.
+
+| `response.Error.Leg` | Cause |
+|----------------------|-------|
+| `CLIENT_REQUEST_CANCELLED` | `CancellationToken` was signalled by the caller |
+| `CLIENT_REQUEST_SEND_OR_RECEIVE` | `HttpClient` timeout (no token signalled) |
 
 ---
 
