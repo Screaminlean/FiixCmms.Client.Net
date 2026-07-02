@@ -36,9 +36,13 @@ jobs:
         with:
           user: Screaminlean  # Your exact NuGet.org username
 
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        with:
+          user: Screaminlean
+
       - name: Publish to NuGet.org
         run: |
           dotnet nuget push "./artifacts/*.nupkg" \
             --source https://api.nuget.org/v3/index.json \
-            --api-key ${{ steps.nuget_login.outputs.token }} \
             --skip-duplicate
