@@ -141,6 +141,7 @@ dotnet run -- help               # all available commands
 ### NuGet (recommended)
 
 [![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/)
+[![Build](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build.yml)
 
 ```bash
 dotnet add package FiixCmms.Client

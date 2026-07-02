@@ -49,6 +49,7 @@ See: [Don't Block on Async Code](https://blog.stephencleary.com/2012/07/dont-blo
 ### NuGet (recommended)
 
 [![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/)
+[![Build](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build.yml)
 
 ```bash
 dotnet add package FiixCmms.Client
