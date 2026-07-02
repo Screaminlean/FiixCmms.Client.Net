@@ -1,5 +1,8 @@
 # Fiix CMMS .NET Client
 
+[![Build FiixCmms.Client](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml)
+[![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/)
+
 A .NET 10 client library for interacting with the [Fiix CMMS API](https://fiixlabs.github.io/api-documentation/). Provides a strongly-typed, async interface for CRUD, RPC, and Batch operations.
 
 **Verified against the live Fiix CMMS sandbox (API version 2.48.1).**

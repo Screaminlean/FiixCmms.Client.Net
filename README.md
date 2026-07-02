@@ -4,8 +4,11 @@ A .NET 10 client library for the [Fiix CMMS API](https://fiixlabs.github.io/api-
 
 ## Status
 
-[![Build](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build.yml)
-[![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/)
+| Project | Build | NuGet |
+|---------|-------|-------|
+| `FiixCmms.Client` | [![Build FiixCmms.Client](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml) | [![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/) |
+| `FiixCmms.Client.Cli` | [![Build FiixCmms.Client.Cli](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-cli.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-cli.yml) | — |
+| `FiixCmms.MockApi` | [![Build FiixCmms.MockApi](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-mockapi.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-mockapi.yml) | — |
 
 ## Table of Contents
 

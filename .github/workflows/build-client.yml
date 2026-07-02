@@ -1,12 +1,18 @@
-name: Build
+name: Build FiixCmms.Client
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'FiixCmms.Client/**'
+      - '.github/workflows/build-client.yml'
   pull_request:
     branches:
       - main
+    paths:
+      - 'FiixCmms.Client/**'
+      - '.github/workflows/build-client.yml'
 
 jobs:
   build:
@@ -21,7 +27,7 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore Dependencies
-        run: dotnet restore
+        run: dotnet restore FiixCmms.Client/FiixCmms.Client.csproj
 
       - name: Build
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build FiixCmms.Client/FiixCmms.Client.csproj --configuration Release --no-restore

@@ -1,5 +1,7 @@
 # Fiix CMMS Client — Command Line Testing Tool
 
+[![Build FiixCmms.Client.Cli](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-cli.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-cli.yml)
+
 A command-line tool for testing and demonstrating the Fiix CMMS .NET Client library.
 Verified against the live Fiix CMMS sandbox.
 

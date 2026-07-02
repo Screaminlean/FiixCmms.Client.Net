@@ -1,0 +1,35 @@
+name: Build FiixCmms.Client.Cli
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'FiixCmms.Client/**'
+      - 'FiixCmms.Client.Cli/**'
+      - '.github/workflows/build-cli.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'FiixCmms.Client/**'
+      - 'FiixCmms.Client.Cli/**'
+      - '.github/workflows/build-cli.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore Dependencies
+        run: dotnet restore FiixCmms.Client.Cli/FiixCmms.Client.Cli.csproj
+
+      - name: Build
+        run: dotnet build FiixCmms.Client.Cli/FiixCmms.Client.Cli.csproj --configuration Release --no-restore
