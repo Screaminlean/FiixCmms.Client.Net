@@ -32,12 +32,7 @@ jobs:
 
       - name: NuGet login (OIDC)
         uses: NuGet/login@v1
-        id: nuget_login
-        with:
-          user: Screaminlean  # Your exact NuGet.org username
-
-      - name: NuGet login (OIDC)
-        uses: NuGet/login@v1
+        id: login
         with:
           user: Screaminlean
 
@@ -45,4 +40,5 @@ jobs:
         run: |
           dotnet nuget push "./artifacts/*.nupkg" \
             --source https://api.nuget.org/v3/index.json \
+            --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
             --skip-duplicate
