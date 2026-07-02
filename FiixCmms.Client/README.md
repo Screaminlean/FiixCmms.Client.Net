@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/Screaminlean/FiixCmms.Client.Net/main/img/fiix_logo.png" alt="Fiix CMMS" width="200"/>
+
 # Fiix CMMS .NET Client
 
 [![Build FiixCmms.Client](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml)
@@ -6,6 +8,8 @@
 A .NET 8 / .NET 10 client library for interacting with the [Fiix CMMS API](https://fiixlabs.github.io/api-documentation/). Provides a strongly-typed, async interface for CRUD, RPC, and Batch operations.
 
 **Verified against the live Fiix CMMS sandbox (API version 2.48.1).**
+
+> **Disclaimer:** This is an independent, community-built library. I am not affiliated with, employed by, or sponsored by [Fiix Software](https://www.fiixsoftware.com/) or [Rockwell Automation](https://www.rockwellautomation.com/). I receive no compensation of any kind for this project. I simply use Fiix at my workplace and built this library to make .NET integration easier for others in the same position. Fiix and Rockwell Automation are trademarks of their respective owners.
 
 ## Features
 
