@@ -591,7 +591,7 @@ if (response.Error == null) { ... }
 
 ## Release
 
-Pushing a `v*` tag (e.g. `v1.0.1-beta05`) triggers the workflow — no API keys required.
+Pushing a `v*` tag (e.g. `v1.0.1-rc1`) triggers the workflow — no API keys required.
 
 ## License
 

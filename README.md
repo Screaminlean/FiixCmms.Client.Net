@@ -693,13 +693,13 @@ git commit -m "your message"
 git push
 
 # create and push the version tag
-git tag v1.0.1-beta05
-git push origin v1.0.1-beta05
+git tag v1.0.1-rc1
+git push origin v1.0.1-rc1
 ```
 
 GitHub Actions will then build, pack, and publish `FiixCmms.Client` to NuGet automatically.
 
-> **Prerequisite:** NuGet.org Trusted Publisher must be configured for this repository under your NuGet account (`Screaminlean/FiixCmms.Client.Net`). An environment name is optional — leave it blank during beta.
+> **Prerequisite:** NuGet.org Trusted Publisher must be configured for this repository under your NuGet account (`Screaminlean/FiixCmms.Client.Net`). An environment name is optional but recommended for RC and stable releases (e.g. `release`).
 
 ---
 
