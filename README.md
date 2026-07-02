@@ -1,6 +1,6 @@
 # FiixCmms.Client.Net
 
-A .NET 10 client library for the [Fiix CMMS API](https://fiixlabs.github.io/api-documentation/), ported from the official Java client. Supports full CRUD, RPC, and Batch operations with async/await throughout.
+A .NET 8 / .NET 10 client library for the [Fiix CMMS API](https://fiixlabs.github.io/api-documentation/), ported from the official Java client. Supports full CRUD, RPC, and Batch operations with async/await throughout. Integrates with Microsoft DI via `AddFiixClient()`.
 
 ## Status
 
@@ -39,7 +39,7 @@ A .NET 10 client library for the [Fiix CMMS API](https://fiixlabs.github.io/api-
 ## Overview
 
 **API Version:** 2.48.1  
-**Target Framework:** .NET 10 (`net10.0`)  
+**Target Frameworks:** .NET 8 (`net8.0`), .NET 10 (`net10.0`)  
 **Serialization:** System.Text.Json  
 **Authentication:** HMAC SHA256
 
@@ -51,6 +51,7 @@ A .NET 10 client library for the [Fiix CMMS API](https://fiixlabs.github.io/api-
 | **RPC**    | ✅ 100%  | All 18 documented methods |
 | **Batch**  | ✅ 100%  | Atomic multi-operation execution |
 | **Cancellation** | ✅ | All async methods accept `CancellationToken` |
+| **DI / IHttpClientFactory** | ✅ | `AddFiixClient()` for `IServiceCollection` |
 
 ---
 
@@ -186,6 +187,35 @@ Create `appsettings.local.json` in the CLI project (or configure programmaticall
 ---
 
 ## Quick Start
+
+### With Microsoft DI (ASP.NET Core / hosted apps — recommended)
+
+```csharp
+// Program.cs
+using FiixCmms.Client.Extensions;
+
+builder.Services.AddFiixClient(options =>
+{
+    options.AppKey    = builder.Configuration["Fiix:AppKey"]!;
+    options.AccessKey = builder.Configuration["Fiix:AccessKey"]!;
+    options.SecretKey = builder.Configuration["Fiix:SecretKey"]!;
+    options.BaseUri   = builder.Configuration["Fiix:BaseUri"]!;
+});
+
+// Inject and use:
+public class AssetService(FiixCmmsClient client)
+{
+    public async Task<List<Asset>> GetAllAsync(CancellationToken ct = default)
+    {
+        var request = client.PrepareFind<Asset>();
+        request.Fields = "id, strName";
+        var response = await client.FindAsync(request, ct);
+        return response.Objects ?? [];
+    }
+}
+```
+
+### Without DI (console apps / scripts)
 
 ```csharp
 using FiixCmms.Client;

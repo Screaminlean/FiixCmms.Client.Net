@@ -3,7 +3,7 @@
 [![Build FiixCmms.Client](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml)
 [![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/)
 
-A .NET 10 client library for interacting with the [Fiix CMMS API](https://fiixlabs.github.io/api-documentation/). Provides a strongly-typed, async interface for CRUD, RPC, and Batch operations.
+A .NET 8 / .NET 10 client library for interacting with the [Fiix CMMS API](https://fiixlabs.github.io/api-documentation/). Provides a strongly-typed, async interface for CRUD, RPC, and Batch operations.
 
 **Verified against the live Fiix CMMS sandbox (API version 2.48.1).**
 
@@ -17,8 +17,9 @@ A .NET 10 client library for interacting with the [Fiix CMMS API](https://fiixla
 - ✅ **HMAC SHA256 authentication** — Request signing built in
 - ✅ **Throttle handling** — Automatic retry on 429 responses
 - ✅ **Cancellation** — All async methods accept `CancellationToken`
+- ✅ **Microsoft DI support** — `AddFiixClient()` extension for `IServiceCollection`; uses `IHttpClientFactory` to prevent socket exhaustion
 - ✅ **Nullable reference types** — Full .NET nullable support
-- ✅ **.NET 10** — Targets the latest .NET version
+- ✅ **Multi-target** — Targets .NET 8 (LTS) and .NET 10
 
 ## Design Philosophy
 
@@ -52,7 +53,7 @@ See: [Don't Block on Async Code](https://blog.stephencleary.com/2012/07/dont-blo
 ### NuGet (recommended)
 
 [![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/)
-[![Build](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build.yml)
+[![Build FiixCmms.Client](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml)
 
 ```bash
 dotnet add package FiixCmms.Client
@@ -274,6 +275,58 @@ SerializationDiagnostics.TestPropertyNaming();
 // Outputs the actual JSON payload so you can verify:
 //   strCode: "WO-001"  ✓  (not StrCode)
 //   intSiteID: 1       ✓  (not intSiteId)
+```
+
+### Microsoft DI / IHttpClientFactory (recommended for ASP.NET Core & hosted apps)
+
+Use `AddFiixClient()` to register the client with `IServiceCollection`. This wires up
+`IHttpClientFactory` under the hood — preventing socket exhaustion from `new HttpClient()`
+being instantiated per-request.
+
+```csharp
+// Program.cs / Startup.cs
+builder.Services.AddFiixClient(options =>
+{
+	options.AppKey    = builder.Configuration["Fiix:AppKey"]!;
+	options.AccessKey = builder.Configuration["Fiix:AccessKey"]!;
+	options.SecretKey = builder.Configuration["Fiix:SecretKey"]!;
+	options.BaseUri   = builder.Configuration["Fiix:BaseUri"]!;
+	options.Timeout   = TimeSpan.FromSeconds(30); // optional, default 30s
+});
+```
+
+Then inject `FiixCmmsClient` directly — no factory or manual wiring needed:
+
+```csharp
+public class AssetService(FiixCmmsClient client)
+{
+	public async Task<List<Asset>> GetAllAsync(CancellationToken ct = default)
+	{
+		var request = client.PrepareFind<Asset>();
+		request.Fields = "id, strName";
+		var response = await client.FindAsync(request, ct);
+		return response.Objects ?? [];
+	}
+}
+```
+
+### Manual / console / test usage (no DI)
+
+```csharp
+var credentials = new BasicCredentials(appKey, accessKey, secretKey);
+var client = new FiixCmmsClient(credentials, baseUri);
+```
+
+Or using `FiixCmmsOptions` without DI:
+
+```csharp
+var client = new FiixCmmsClient(new FiixCmmsOptions
+{
+	AppKey    = appKey,
+	AccessKey = accessKey,
+	SecretKey = secretKey,
+	BaseUri   = baseUri
+});
 ```
 
 ### Custom HTTP Client
