@@ -532,6 +532,10 @@ if (response.Error == null) { ... }
 - [Java Client Source](https://github.com/fiixlabs/fiix-cmms-client-java)
 - [Official Java Examples](https://github.com/fiixlabs/fiix-cmms-api-java-examples)
 
+## Release
+
+Packages are published to [NuGet.org](https://www.nuget.org/packages/FiixCmms.Client) automatically via GitHub Actions using **NuGet Trusted Publishing (OIDC)**. Pushing a `v*` tag (e.g. `v1.0.0-beta7`) triggers the workflow — no API keys required.
+
 ## License
 
 This project is licensed under the **Apache License 2.0**. See the [LICENSE](../LICENSE) file for the full text.

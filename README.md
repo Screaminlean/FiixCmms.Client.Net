@@ -19,6 +19,7 @@ A .NET 10 client library for the [Fiix CMMS API](https://fiixlabs.github.io/api-
 - [Design Philosophy](#design-philosophy)
 - [CLI Testing Tool](#cli-testing-tool)
 - [API Compatibility Notes](#api-compatibility-notes)
+- [CI/CD & Release](#cicd--release)
 - [Community & Support](#community--support)
 - [Resources](#resources)
 - [License](#license)
@@ -636,6 +637,29 @@ The implementation has been verified against the official Fiix API documentation
 - Date/time serialization edge cases
 - Null value handling in responses
 - API-specific error codes
+
+---
+
+## CI/CD & Release
+
+Packages are published to [NuGet.org](https://www.nuget.org/packages/FiixCmms.Client) automatically via **GitHub Actions using NuGet Trusted Publishing (OIDC)** — no API keys are stored in the repository.
+
+The workflow is triggered by a version tag push:
+
+```bash
+# commit and push all changes first
+git add .
+git commit -m "your message"
+git push
+
+# create and push the version tag
+git tag v1.0.0-beta7
+git push origin v1.0.0-beta7
+```
+
+GitHub Actions will then build, pack, and publish `FiixCmms.Client` to NuGet automatically.
+
+> **Prerequisite:** NuGet.org Trusted Publisher must be configured for this repository under your NuGet account (`Screaminlean/FiixCmms.Client.Net`). An environment name is optional — leave it blank during beta.
 
 ---
 
