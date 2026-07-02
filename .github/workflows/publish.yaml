@@ -1,0 +1,35 @@
+name: Publish NuGet Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # Required for NuGet Trusted Publishing (OIDC)
+      contents: read
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore Dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build FiixCmms.Client/FiixCmms.Client.csproj -c Release --no-restore
+
+      - name: Pack
+        run: dotnet pack FiixCmms.Client/FiixCmms.Client.csproj -c Release --no-build -o ./artifacts
+
+      - name: Publish to NuGet.org (Trusted Publishing)
+        uses: nuget/publish-action@v0.3.0
+        with:
+          packages-directory: ./artifacts
