@@ -693,8 +693,8 @@ git commit -m "your message"
 git push
 
 # create and push the version tag
-git tag v1.0.0-beta8
-git push origin v1.0.0-beta8
+git tag v1.0.1-beta05
+git push origin v1.0.1-beta05
 ```
 
 GitHub Actions will then build, pack, and publish `FiixCmms.Client` to NuGet automatically.
