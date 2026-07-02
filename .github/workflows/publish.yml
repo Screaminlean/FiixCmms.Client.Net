@@ -30,14 +30,15 @@ jobs:
       - name: Pack
         run: dotnet pack FiixCmms.Client/FiixCmms.Client.csproj -c Release --no-build -o ./artifacts
 
-      # --- This replaces your entire manual curl script ---
       - name: NuGet login (OIDC)
         uses: NuGet/login@v1
+        id: nuget_login
         with:
-          user: Screaminlean  # Your literal nuget.org username (not email)
+          user: Screaminlean  # Your exact NuGet.org username
 
       - name: Publish to NuGet.org
         run: |
           dotnet nuget push "./artifacts/*.nupkg" \
             --source https://api.nuget.org/v3/index.json \
+            --api-key ${{ steps.nuget_login.outputs.token }} \
             --skip-duplicate
