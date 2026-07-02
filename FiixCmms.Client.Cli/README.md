@@ -1,9 +1,15 @@
+<div align="center">
+  <img src="https://raw.githubusercontent.com/Screaminlean/FiixCmms.Client.Net/main/img/fiix_logo.png" alt="Fiix CMMS" width="200"/>
+</div>
+
 # Fiix CMMS Client — Command Line Testing Tool
 
 [![Build FiixCmms.Client.Cli](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-cli.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-cli.yml)
 
 A command-line tool for testing and demonstrating the Fiix CMMS .NET Client library.
 Verified against the live Fiix CMMS sandbox.
+
+> **Disclaimer:** This is an independent, community-built project. I am not affiliated with, employed by, or sponsored by [Fiix Software](https://www.fiixsoftware.com/) or [Rockwell Automation](https://www.rockwellautomation.com/). I receive no compensation of any kind for this project. I simply use Fiix at my workplace and built this library to make .NET integration easier for others in the same position. Fiix and Rockwell Automation are trademarks of their respective owners.
 
 ## Purpose
 

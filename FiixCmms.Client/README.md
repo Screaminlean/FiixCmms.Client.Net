@@ -1,4 +1,6 @@
-<img src="https://raw.githubusercontent.com/Screaminlean/FiixCmms.Client.Net/main/img/fiix_logo.png" alt="Fiix CMMS" width="200"/>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/Screaminlean/FiixCmms.Client.Net/main/img/fiix_logo.png" alt="Fiix CMMS" width="200"/>
+</div>
 
 # Fiix CMMS .NET Client
 

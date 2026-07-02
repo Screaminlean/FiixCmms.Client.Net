@@ -1,9 +1,15 @@
+<div align="center">
+  <img src="https://raw.githubusercontent.com/Screaminlean/FiixCmms.Client.Net/main/img/fiix_logo.png" alt="Fiix CMMS" width="200"/>
+</div>
+
 # Fiix CMMS Mock API
 
 [![Build FiixCmms.MockApi](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-mockapi.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-mockapi.yml)
 
 A local ASP.NET Core minimal API that simulates the Fiix CMMS JSON-RPC endpoint.
 Lets you run all CLI examples and test the client library **without a real Fiix account**.
+
+> **Disclaimer:** This is an independent, community-built project. I am not affiliated with, employed by, or sponsored by [Fiix Software](https://www.fiixsoftware.com/) or [Rockwell Automation](https://www.rockwellautomation.com/). I receive no compensation of any kind for this project. I simply use Fiix at my workplace and built this library to make .NET integration easier for others in the same position. Fiix and Rockwell Automation are trademarks of their respective owners.
 
 ## Purpose
 
