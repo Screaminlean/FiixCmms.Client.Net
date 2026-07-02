@@ -1,5 +1,7 @@
 # Fiix CMMS Mock API
 
+[![Build FiixCmms.MockApi](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-mockapi.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-mockapi.yml)
+
 A local ASP.NET Core minimal API that simulates the Fiix CMMS JSON-RPC endpoint.
 Lets you run all CLI examples and test the client library **without a real Fiix account**.
 
