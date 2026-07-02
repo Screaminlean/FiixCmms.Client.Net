@@ -23,7 +23,8 @@ public class JsonFormat : IFormat
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
             PropertyNamingPolicy = new FiixPropertyNamingPolicy(),
             WriteIndented = true,
-            PropertyNameCaseInsensitive = true
+            PropertyNameCaseInsensitive = true,
+            Converters = { new RuntimeTypeRequestConverter() }
         };
     }
 

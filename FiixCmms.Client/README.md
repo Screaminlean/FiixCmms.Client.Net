@@ -2,14 +2,14 @@
 
 A .NET 10 client library for interacting with the [Fiix CMMS API](https://fiixlabs.github.io/api-documentation/). Provides a strongly-typed, async interface for CRUD, RPC, and Batch operations.
 
-**Verified against official Fiix CMMS API documentation (version 2.48.1).**
+**Verified against the live Fiix CMMS sandbox (API version 2.48.1).**
 
 ## Features
 
 - ✅ **107 DTOs** — Complete model coverage for Fiix CMMS entities
 - ✅ **CRUD operations** — `FindById`, `Find`, `Add`, `Change`, `Remove`
 - ✅ **RPC operations** — All 18 documented RPC methods
-- ✅ **Batch operations** — Atomic multi-operation execution in a single request
+- ✅ **Batch operations** — Multi-operation execution in a single HTTP request
 - ✅ **Async/await** — All I/O operations are async; no blocking wrappers
 - ✅ **HMAC SHA256 authentication** — Request signing built in
 - ✅ **Throttle handling** — Automatic retry on 429 responses
@@ -219,7 +219,7 @@ if (response.Error == null && response.Data != null)
 
 ### Batch Operations
 
-Execute multiple CRUD and/or RPC operations in a single HTTP request. The entire batch is transactional — if any operation fails, all are rolled back.
+Execute multiple CRUD and/or RPC operations in a single HTTP request. On the live Fiix API the entire batch is transactional — if any operation fails, all are rolled back.
 
 ```csharp
 var batch = client.PrepareBatch();
@@ -236,24 +236,23 @@ pingReq.Name = "Ping";
 batch.Requests.Add(pingReq);
 
 var response = await client.BatchAsync(batch);
-// response.Responses[0] -> find results
-// response.Responses[1] -> ping result
+
+foreach (var sub in response.Responses ?? [])
+{
+    if (sub.Error != null)
+    {
+        Console.WriteLine($"Sub-request error: {sub.Error.Message}");
+        continue;
+    }
+    // sub.Objects     -> JsonElement[]?  (for CRUD find results)
+    // sub.TotalObjects -> int?           (total matching records)
+    Console.WriteLine($"Success — {sub.TotalObjects ?? 0} total record(s)");
+}
 ```
 
-> For best results keep batches to 10–50 operations. Responses are ordered to match requests.
+> Keep batches to 10–50 operations for best performance. Responses are ordered to match requests.
 
 > **Note:** For runnable examples see the CLI tool in `FiixCmms.Client.Cli/Examples/`.
-
-## Available Models
-
-The library includes 107 DTO models covering all major Fiix CMMS entities:
-
-- **Assets**: `Asset`, `AssetCategory`, `AssetClassification`, etc.
-- **Work Orders**: `WorkOrder`, `WorkOrderStatus`, `WorkOrderTask`, etc.
-- **Maintenance**: `ScheduledMaintenance`, `MaintenanceType`, `MeterReading`, etc.
-- **Purchasing**: `PurchaseOrder`, `Receipt`, `Stock`, etc.
-- **Users**: `User`, `Business`, `RegionUser`, etc.
-- **And many more...**
 
 ## Configuration
 
@@ -380,7 +379,7 @@ FiixCmms.Client/
 │   └── Batch/
 │       ├── BatchRequest       List<Request> Requests
 │       ├── BatchResponse      List<SubResponse> Responses
-│       └── SubResponse        Concrete sub-response (Error envelope)
+│       └── SubResponse        Error + Objects (JsonElement[]?) + TotalObjects (int?)
 ├── Models/                    107 DTO classes + ClientCmmsDto base
 ├── Interfaces/                ICredentials, ITransport, IFormat
 ├── Transport/                 HttpTransport (injectable)

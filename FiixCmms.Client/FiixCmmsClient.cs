@@ -29,9 +29,9 @@ public class FiixCmmsClient
     public int MaxWaitOnThrottleMs { get; set; } = 5000;
 
     /// <summary>
-    /// API version sent with requests.
+    /// API version sent with requests. Must be >= 2.3.1 or the server rejects the request.
     /// </summary>
-    public string ClientVersion { get; set; } = "1.0.0";
+    public Api.ClientVersion ClientVersion { get; set; } = new Api.ClientVersion { Major = 2, Minor = 3, Patch = 1 };
 
     /// <summary>
     /// Initializes a new instance of the FiixCmmsClient class.
@@ -243,6 +243,29 @@ public class FiixCmmsClient
             request.ClientVersion = ClientVersion;
             request.RequestSentUnixTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
+            // Set the _maCn type discriminator required by the Fiix API JSON parser
+            // Strip generic arity suffix: FindRequest`1 -> FindRequest
+            var typeName = request.GetType().Name;
+            request.MaCn = typeName.Contains('`') ? typeName[..typeName.IndexOf('`')] : typeName;
+
+            // For AddRequest<T> and ChangeRequest<T>, the nested DTO object also
+            // needs a "className" field (matches JS SDK: addClassNameParameterToObject).
+            StampDtoClassName(request);
+
+            // For batch requests, stamp each sub-request with its own metadata too
+            if (request is Api.Batch.BatchRequest batchRequest)
+            {
+                foreach (var subRequest in batchRequest.Requests)
+                {
+                    subRequest.RequestId = Interlocked.Increment(ref _currentRequestId);
+                    subRequest.ClientVersion = ClientVersion;
+                    subRequest.RequestSentUnixTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                    var subTypeName = subRequest.GetType().Name;
+                    subRequest.MaCn = subTypeName.Contains('`') ? subTypeName[..subTypeName.IndexOf('`')] : subTypeName;
+                    StampDtoClassName(subRequest);
+                }
+            }
+
             var requestString = _format.RequestToString(request);
             var transportParams = CalculateTransportParameters(request);
 
@@ -333,6 +356,31 @@ public class FiixCmmsClient
         }
     }
 
+    /// <summary>
+    /// Stamps the nested DTO object's ClassName property on AddRequest&lt;T&gt; and ChangeRequest&lt;T&gt;.
+    /// The Fiix API requires "className" on the nested object itself, matching the JS SDK's
+    /// addClassNameParameterToObject() behaviour.
+    /// </summary>
+    private static void StampDtoClassName(Request request)
+    {
+        // Use reflection so we handle both AddRequest<T> and ChangeRequest<T> generically.
+        var requestType = request.GetType();
+        if (!requestType.IsGenericType) return;
+
+        var objectProp = requestType.GetProperty("Object");
+        if (objectProp == null) return;
+
+        var dto = objectProp.GetValue(request) as Models.ClientCmmsDto;
+        if (dto == null) return;
+
+        // Only set if not already provided by the caller.
+        if (dto.ClassName == null)
+        {
+            var classNameProp = requestType.GetProperty("ClassName");
+            dto.ClassName = classNameProp?.GetValue(request) as string ?? requestType.GetGenericArguments()[0].Name;
+        }
+    }
+
     private TransportParameters CalculateTransportParameters(Request request)
     {
         var queryString = BuildQueryString(request);
@@ -358,8 +406,13 @@ public class FiixCmmsClient
 
     private string BuildQueryString(Request request)
     {
+        // GetSimpleName strips the generic arity suffix (`1, `2 etc.) to match Java's getClass().getSimpleName()
+        // e.g. FindRequest`1 -> FindRequest, matching what the Fiix API expects as the action parameter
+        var typeName = request.GetType().Name;
+        var simpleName = typeName.Contains('`') ? typeName[..typeName.IndexOf('`')] : typeName;
+
         var sb = new StringBuilder();
-        sb.Append($"action={UrlEncodingHelper.EncodeURIComponent(request.GetType().Name)}");
+        sb.Append($"action={UrlEncodingHelper.EncodeURIComponent(simpleName)}");
         sb.Append($"&service={UrlEncodingHelper.EncodeURIComponent("cmms")}");
         sb.Append($"&accessKey={UrlEncodingHelper.EncodeURIComponent(_credentials.AccessKey)}");
         sb.Append($"&appKey={UrlEncodingHelper.EncodeURIComponent(_credentials.AppKey)}");

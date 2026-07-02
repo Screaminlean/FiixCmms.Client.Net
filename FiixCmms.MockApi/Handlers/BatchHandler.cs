@@ -4,9 +4,8 @@ using System.Text.Json.Nodes;
 namespace FiixCmms.MockApi.Handlers;
 
 /// <summary>
-/// Handles BatchRequest by fanning out each sub-request to the appropriate handler.
-/// Returns minimal responses containing only the base Response fields (error) so that
-/// the abstract Response base class can be deserialized by the client library.
+/// Handles BatchRequest by fanning out each sub-request to the appropriate handler
+/// and returning the full sub-response for each operation — matching the real Fiix API.
 /// </summary>
 public static class BatchHandler
 {
@@ -29,27 +28,25 @@ public static class BatchHandler
         {
             string subResponseJson = DispatchSubRequest(req);
 
-            // Parse the full sub-response but return only the base Response fields
-            // (error) so the client can deserialize the abstract Response list.
-            JsonNode? errorNode = null;
+            // Pass through the full sub-response so the client receives objects,
+            // totalObjects, error, etc. — matching the real Fiix API behaviour.
             try
             {
-                var subDoc = JsonDocument.Parse(subResponseJson);
-                if (subDoc.RootElement.TryGetProperty("error", out var errEl) &&
-                    errEl.ValueKind != JsonValueKind.Null)
-                {
-                    errorNode = JsonNode.Parse(errEl.GetRawText());
-                }
+                var subNode = JsonNode.Parse(subResponseJson);
+                responses.Add(subNode);
             }
-            catch { /* malformed sub-response — leave error null */ }
-
-            var subResponse = new JsonObject();
-            if (errorNode != null)
-                subResponse["error"] = errorNode;
-            else
-                subResponse["error"] = null;
-
-            responses.Add(subResponse);
+            catch
+            {
+                // Malformed sub-response — return a minimal error envelope
+                responses.Add(new JsonObject
+                {
+                    ["error"] = new JsonObject
+                    {
+                        ["code"] = -1,
+                        ["message"] = "Internal mock error: malformed sub-response"
+                    }
+                });
+            }
         }
 
         var batchResponse = new JsonObject { ["responses"] = responses };

@@ -53,8 +53,9 @@ public class CrudExample
 
         if (response.Error != null)
         {
-            Console.WriteLine($"❌ Error: {response.Error.Message}");
-            throw new Exception($"Failed to add asset: {response.Error.Message}");
+            var err = response.Error;
+            Console.WriteLine($"❌ Error adding asset — [{err.Leg}] ({err.Code}) {err.Message}");
+            throw new Exception($"Failed to add asset: [{err.Leg}] ({err.Code}) {err.Message}");
         }
 
         var responseAsset = response.Object!;

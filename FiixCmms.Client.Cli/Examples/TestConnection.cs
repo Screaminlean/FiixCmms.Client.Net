@@ -37,7 +37,14 @@ public static class TestConnection
             {
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine($"\n❌ Connection Test Failed");
-                Console.WriteLine($"Error: {response.Error.Message}");
+                Console.WriteLine($"  Code    : {response.Error.Code}");
+                Console.WriteLine($"  Leg     : {response.Error.Leg}");
+                Console.WriteLine($"  Message : {response.Error.Message ?? "(null — check Code above)"}");
+                if (response.Error.Object != null)
+                {
+                    foreach (var kv in response.Error.Object)
+                        Console.WriteLine($"  Detail  : {kv.Key} = {kv.Value}");
+                }
                 Console.ResetColor();
                 return;
             }
@@ -57,13 +64,14 @@ public static class TestConnection
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine($"\n❌ Connection Test Failed");
-            Console.WriteLine($"Exception: {ex.Message}");
-            Console.ResetColor();
-
-            if (ex.InnerException != null)
+            Console.WriteLine($"  Exception : {ex.GetType().Name}: {ex.Message}");
+            var inner = ex.InnerException;
+            while (inner != null)
             {
-                Console.WriteLine($"Inner Exception: {ex.InnerException.Message}");
+                Console.WriteLine($"  Caused by : {inner.GetType().Name}: {inner.Message}");
+                inner = inner.InnerException;
             }
+            Console.ResetColor();
         }
     }
 

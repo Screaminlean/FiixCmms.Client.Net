@@ -43,6 +43,41 @@ public static class SerializationDiagnostics
     }
 
     /// <summary>
+    /// Tests serialization of an AddRequest and prints the JSON output.
+    /// Verifies that the nested object carries its own className field as required by the Fiix API.
+    /// </summary>
+    public static void TestAddRequestSerialization()
+    {
+        Console.WriteLine("\n=== AddRequest<Asset> Serialization Test ===\n");
+
+        var request = new AddRequest<Asset>
+        {
+            RequestId = 1,
+            MaCn = "AddRequest",
+            ClientVersion = new Api.ClientVersion { Major = 2, Minor = 3, Patch = 1 },
+            RequestSentUnixTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            ClassName = "Asset",
+            Fields = "id, intCategoryID, strName, strCode, bolIsOnline, strDescription",
+            Object = new Asset
+            {
+                ClassName = "Asset",   // stamped by FiixCmmsClient.StampDtoClassName at runtime
+                IntCategoryID = 674084,
+                StrName = "Toronto",
+                StrCode = "WS-32",
+                BolIsOnline = 0,
+                StrDescription = "Test"
+            }
+        };
+
+        var format = new JsonFormat();
+        var json = format.RequestToString(request);
+
+        Console.WriteLine("Serialized JSON:");
+        Console.WriteLine(json);
+        Console.WriteLine("\n✔ object.className should be present (required by Fiix API).");
+    }
+
+    /// <summary>
     /// Tests serialization of a FindByIdRequest and prints the JSON output.
     /// </summary>
     public static void TestFindByIdRequestSerialization()
@@ -52,7 +87,7 @@ public static class SerializationDiagnostics
         var request = new FindByIdRequest<WorkOrder>
         {
             RequestId = 1,
-            ClientVersion = "1.0.0",
+            ClientVersion = new Api.ClientVersion { Major = 2, Minor = 3, Patch = 1 },
             RequestSentUnixTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
             ClassName = "WorkOrder",
             Id = 12345,
@@ -64,8 +99,7 @@ public static class SerializationDiagnostics
 
         Console.WriteLine("Serialized JSON:");
         Console.WriteLine(json);
-        Console.WriteLine("\n⚠️  CHECK: Does this match Fiix API documentation?");
-        Console.WriteLine("If the API expects a type discriminator field, it will be missing.");
+        Console.WriteLine("\nNote: _maCn and requestSentUnixTime are stamped at runtime by FiixCmmsClient.ExecuteRequestAsync.");
     }
 
     /// <summary>

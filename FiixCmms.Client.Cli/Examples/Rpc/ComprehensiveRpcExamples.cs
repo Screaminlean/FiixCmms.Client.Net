@@ -84,7 +84,7 @@ public static class ComprehensiveRpcExamples
         Console.WriteLine("✅ Success: Server is up and running!");
         Console.ResetColor();
 
-        if (response.Data != null)
+        if (response.Data is not null)
         {
             Console.WriteLine($"Response: {response.Data}");
         }
@@ -109,7 +109,7 @@ public static class ComprehensiveRpcExamples
         Console.WriteLine("✅ Success: Timezone retrieved");
         Console.ResetColor();
 
-        if (response.Data != null)
+        if (response.Data is not null)
         {
             Console.WriteLine($"Timezone Data: {response.Data}");
         }
@@ -134,7 +134,7 @@ public static class ComprehensiveRpcExamples
         Console.WriteLine("✅ Success: Accessible sites retrieved");
         Console.ResetColor();
 
-        if (response.Data != null)
+        if (response.Data is not null)
         {
             Console.WriteLine($"Sites: {response.Data}");
         }
@@ -171,7 +171,7 @@ public static class ComprehensiveRpcExamples
             Console.WriteLine($"✅ Success: Asset data retrieved");
             Console.ResetColor();
 
-            if (response.Data != null)
+            if (response.Data is not null)
             {
                 Console.WriteLine($"Response Data: {response.Data}");
             }
@@ -216,7 +216,7 @@ public static class ComprehensiveRpcExamples
             Console.WriteLine("  ✅ Success: Custom fields metadata retrieved");
             Console.ResetColor();
 
-            if (response.Data != null)
+            if (response.Data is not null)
             {
                 Console.WriteLine($"  Data: {response.Data}");
             }
@@ -262,7 +262,7 @@ public static class ComprehensiveRpcExamples
             Console.WriteLine("✅ Success: Work order log retrieved");
             Console.ResetColor();
 
-            if (response.Data != null)
+            if (response.Data is not null)
             {
                 Console.WriteLine($"Log Data: {response.Data}");
             }
@@ -307,7 +307,7 @@ public static class ComprehensiveRpcExamples
             Console.WriteLine("✅ Success: Activity log retrieved");
             Console.ResetColor();
 
-            if (response.Data != null)
+            if (response.Data is not null)
             {
                 Console.WriteLine($"Activity Data: {response.Data}");
             }
@@ -347,7 +347,7 @@ public static class ComprehensiveRpcExamples
             Console.WriteLine("✅ Success: Audit trail retrieved");
             Console.ResetColor();
 
-            if (response.Data != null)
+            if (response.Data is not null)
             {
                 Console.WriteLine($"Audit Data: {response.Data}");
             }

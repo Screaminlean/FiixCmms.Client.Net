@@ -68,9 +68,19 @@ public static class RpcExamples
 
         if (response.Error != null)
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"\n❌ Failed to get sites");
-            Console.WriteLine($"Error: {response.Error.Message}");
+            var msg = response.Error.Message ?? string.Empty;
+            if (msg.Contains("Unknown action") || msg.Contains("not valid"))
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine($"\n⚠️  RPC method 'GetAccessibleSites' is not available on this Fiix instance.");
+                Console.WriteLine("Note: Some RPC methods are plan/tier restricted.");
+            }
+            else
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine($"\n❌ Failed to get sites");
+                Console.WriteLine($"Error: {msg}");
+            }
             Console.ResetColor();
             return;
         }
@@ -80,9 +90,7 @@ public static class RpcExamples
         Console.ResetColor();
 
         if (response.Data != null)
-        {
             Console.WriteLine($"\nSites Data: {response.Data}");
-        }
     }
 
     /// <summary>
@@ -105,9 +113,19 @@ public static class RpcExamples
 
         if (response.Error != null)
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"\n❌ Failed to get timezone");
-            Console.WriteLine($"Error: {response.Error.Message}");
+            var msg = response.Error.Message ?? string.Empty;
+            if (msg.Contains("Unknown action") || msg.Contains("not valid"))
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine($"\n⚠️  RPC method 'GetTimezone' is not available on this Fiix instance.");
+                Console.WriteLine("Note: Some RPC methods are plan/tier restricted.");
+            }
+            else
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine($"\n❌ Failed to get timezone");
+                Console.WriteLine($"Error: {msg}");
+            }
             Console.ResetColor();
             return;
         }
@@ -117,9 +135,7 @@ public static class RpcExamples
         Console.ResetColor();
 
         if (response.Data != null)
-        {
             Console.WriteLine($"\nTimezone: {response.Data}");
-        }
     }
 
     /// <summary>

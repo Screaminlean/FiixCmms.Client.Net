@@ -31,16 +31,12 @@ public static class BatchExamples
         // Find request 1: Get first asset
         var findReq1 = client.PrepareFind<Asset>();
         findReq1.Fields = "id, strName, strInventoryCode";
-        findReq1.Filters = new List<FindFilter>
-        {
-            new FindFilter { Ql = "intSiteID=?", Parameters = new List<object> { 1 } }
-        };
         findReq1.Limit = 1;
         batch.Requests.Add(findReq1);
 
         // Find request 2: Get first work order
         var findReq2 = client.PrepareFind<WorkOrder>();
-        findReq2.Fields = "id, strDescription, dtmDateSubmitted";
+        findReq2.Fields = "id, strDescription";
         findReq2.Limit = 1;
         batch.Requests.Add(findReq2);
 
@@ -83,7 +79,23 @@ public static class BatchExamples
             }
             else
             {
-                Console.WriteLine($"Success! (Response Type: {resp.GetType().Name})");
+                var count = resp.Objects?.Length ?? 0;
+                var total = resp.TotalObjects ?? 0;
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine($"✅ Success — {count} object(s) returned, {total} total available");
+                Console.ResetColor();
+                if (resp.Objects != null)
+                {
+                    foreach (var obj in resp.Objects.Take(3))
+                    {
+                        var id = obj.TryGetProperty("id", out var idProp) ? idProp.ToString() : "?";
+                        var name = obj.TryGetProperty("strName", out var nameProp) ? nameProp.GetString()
+                                 : obj.TryGetProperty("strDescription", out var descProp) ? descProp.GetString()
+                                 : obj.TryGetProperty("strFullName", out var fullNameProp) ? fullNameProp.GetString()
+                                 : null;
+                        Console.WriteLine($"  ID={id}{(name != null ? $", Name={name}" : "")}");
+                    }
+                }
             }
         }
     }
@@ -174,29 +186,31 @@ public static class BatchExamples
         var credentials = new BasicCredentials(settings.AppKey, settings.AccessKey, settings.SecretKey);
         var client = new FiixCmmsClient(credentials, settings.BaseUri);
 
-        Console.WriteLine("📦 Preparing mixed batch request (RPC + Find)...");
+        Console.WriteLine("📦 Preparing mixed batch request (Asset + WorkOrder + User)...");
 
         // Prepare the batch request
         var batch = client.PrepareBatch();
 
-        // Add an RPC request
-        var pingReq = client.PrepareRpc();
-        pingReq.Name = "Ping";
-        batch.Requests.Add(pingReq);
-        Console.WriteLine("  • RPC: Ping");
-
-        // Add an RPC request for timezone
-        var timezoneReq = client.PrepareRpc();
-        timezoneReq.Name = "GetTimezone";
-        batch.Requests.Add(timezoneReq);
-        Console.WriteLine("  • RPC: GetTimezone");
-
-        // Add a Find request
-        var findReq = client.PrepareFind<Asset>();
-        findReq.Fields = "id, strName";
-        findReq.Limit = 1;
-        batch.Requests.Add(findReq);
+        // Find first Asset
+        var findAsset = client.PrepareFind<Asset>();
+        findAsset.Fields = "id, strName, strInventoryCode";
+        findAsset.Limit = 1;
+        batch.Requests.Add(findAsset);
         Console.WriteLine("  • Find: First Asset");
+
+        // Find first WorkOrder
+        var findWo = client.PrepareFind<WorkOrder>();
+        findWo.Fields = "id, strDescription";
+        findWo.Limit = 1;
+        batch.Requests.Add(findWo);
+        Console.WriteLine("  • Find: First WorkOrder");
+
+        // Find first User
+        var findUser = client.PrepareFind<User>();
+        findUser.Fields = "id, strFullName, strEmailAddress";
+        findUser.Limit = 1;
+        batch.Requests.Add(findUser);
+        Console.WriteLine("  • Find: First User");
 
         Console.WriteLine($"\n🚀 Executing mixed batch request...");
 
@@ -216,11 +230,12 @@ public static class BatchExamples
         Console.ResetColor();
         Console.WriteLine($"Received {response.Responses.Count} responses");
 
-        string[] requestTypes = { "Ping", "GetTimezone", "FindRequest" };
+        string[] labels = { "Asset", "WorkOrder", "User" };
         for (int i = 0; i < response.Responses.Count; i++)
         {
             var resp = response.Responses[i];
-            Console.WriteLine($"\n--- {requestTypes[i]} Response ---");
+            var label = i < labels.Length ? labels[i] : $"Response {i + 1}";
+            Console.WriteLine($"\n--- {label} ---");
             if (resp.Error != null)
             {
                 Console.ForegroundColor = ConsoleColor.Yellow;
@@ -229,7 +244,23 @@ public static class BatchExamples
             }
             else
             {
-                Console.WriteLine($"✅ Success");
+                var count = resp.Objects?.Length ?? 0;
+                var total = resp.TotalObjects ?? 0;
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine($"✅ {count} object(s) returned, {total} total available");
+                Console.ResetColor();
+                if (resp.Objects != null)
+                {
+                    foreach (var obj in resp.Objects.Take(3))
+                    {
+                        var id = obj.TryGetProperty("id", out var idProp) ? idProp.ToString() : "?";
+                        var name = obj.TryGetProperty("strName", out var nameProp) ? nameProp.GetString()
+                                 : obj.TryGetProperty("strDescription", out var descProp) ? descProp.GetString()
+                                 : obj.TryGetProperty("strFullName", out var fullNameProp) ? fullNameProp.GetString()
+                                 : null;
+                        Console.WriteLine($"  ID={id}{(name != null ? $", Name={name}" : "")}");
+                    }
+                }
             }
         }
     }

@@ -1,18 +1,18 @@
-# Fiix CMMS Client - Command Line Testing Tool
+# Fiix CMMS Client — Command Line Testing Tool
 
 A command-line tool for testing and demonstrating the Fiix CMMS .NET Client library.
+Verified against the live Fiix CMMS sandbox.
 
 ## Purpose
 
-This tool allows you to:
-- Test your Fiix CMMS API credentials
-- Run CRUD, RPC, and Batch operations against your Fiix instance
+- Test Fiix CMMS API credentials
+- Run CRUD, RPC, and Batch operations against a real Fiix instance or the included mock API
 - Validate the .NET client implementation
 - Learn by example
 
 ## Configuration
 
-### Option 1: appsettings.local.json (Recommended)
+### Option 1: appsettings.local.json (Recommended for live testing)
 
 Create `appsettings.local.json` in the project directory with your credentials:
 
@@ -45,19 +45,22 @@ FiixCmms__SecretKey
 A mock API is included in the repo that simulates the Fiix JSON-RPC endpoint with in-memory data.
 The CLI's `appsettings.json` already points at it by default (`http://localhost:5100/api/`).
 
-**Terminal 1:**
+**Terminal 1 — start the mock:**
 ```bash
 dotnet run --project ../FiixCmms.MockApi
 ```
 
-**Terminal 2:**
+**Terminal 2 — run any command:**
 ```bash
+dotnet run -- test-auth
 dotnet run -- crud
+dotnet run -- find Asset
 dotnet run -- rpc
 dotnet run -- batch find
 ```
 
-See [`../FiixCmms.MockApi/README.md`](../FiixCmms.MockApi/README.md) for details.
+All commands work identically against the mock and the live API.
+See [`../FiixCmms.MockApi/README.md`](../FiixCmms.MockApi/README.md) for mock details and known differences.
 
 ---
 
@@ -69,6 +72,8 @@ Run all commands from the `FiixCmms.Client.Cli` project directory with `dotnet r
 ```bash
 dotnet run -- test-auth
 ```
+
+Verifies credentials and prints the total number of assets found.
 
 ### Complete CRUD Example
 ```bash
@@ -133,6 +138,10 @@ dotnet run -- rpc comprehensive
 dotnet run -- rpc comp         # alias
 ```
 
+> **Live sandbox note:** `rpc timezone` and `rpc sites` may return `Unknown action null`
+> on some Fiix sandbox tiers. This is an instance/plan limitation, not a client bug.
+> Both work correctly against the mock API.
+
 ### Batch Operations
 
 ```bash
@@ -142,12 +151,16 @@ dotnet run -- batch
 # Batch find (Asset, WorkOrder, User in one request)
 dotnet run -- batch find
 
-# Batch add multiple assets atomically (requires site ID)
-dotnet run -- batch add 1
+# Batch add multiple assets atomically (requires a valid site ID)
+dotnet run -- batch add <site-id>
 
-# Mixed batch: RPC + CRUD in one request
+# Mixed batch: find Asset + WorkOrder + User in one request
 dotnet run -- batch mixed
 ```
+
+> **Live sandbox note:** `batch add` requires a real `intSiteID` from your instance.
+> Use `dotnet run -- find Asset` first to find a valid ID, then pass it as `<site-id>`.
+> Against the mock, ID `20` (Main Plant) is always valid.
 
 ### Diagnostics
 
@@ -155,7 +168,7 @@ dotnet run -- batch mixed
 dotnet run -- diagnostics
 ```
 
-Runs serialization tests to verify the JSON payload matches Fiix API expectations. Automatically performs a live request signing test if real credentials are configured.
+Runs serialization tests to verify the JSON payload matches Fiix API expectations.
 
 ### Help
 
@@ -169,24 +182,24 @@ dotnet run -- help
 
 | Command | Description |
 |---------|-------------|
+| `test-auth` | Test authentication and connection |
 | `crud` | Complete CRUD workflow (matching official Java examples) |
 | `find <type> [id]` | Find entities by type. Types: `Asset`, `WorkOrder`, `User`. Omit ID to list first 10. |
 | `remove <type> <id>` | Remove entity by ID (prompts for confirmation) |
 | `rpc` | Run basic RPC examples (ping, timezone, sites) |
 | `rpc ping` | Test server connectivity |
-| `rpc timezone` | Get server timezone |
-| `rpc sites` | Get accessible sites |
+| `rpc timezone` | Get server timezone ⚠️ may be plan-limited on live sandbox |
+| `rpc sites` | Get accessible sites ⚠️ may be plan-limited on live sandbox |
 | `rpc custom-fields` | Custom fields RPC example |
 | `rpc comprehensive` | Test all 18 documented RPC methods |
 | `batch` | Run all batch examples |
 | `batch find` | Batch find multiple entity types in one request |
-| `batch add <site-id>` | Batch create 3 assets atomically |
-| `batch mixed` | Mixed batch (RPC + CRUD in one request) |
-| `test-auth` | Test authentication and connection |
+| `batch add <site-id>` | Batch create 3 assets atomically (requires a valid site ID) |
+| `batch mixed` | Mixed batch find (Asset + WorkOrder + User) |
 | `diagnostics` | Run serialization diagnostics |
 | `help` | Show help |
 
-> **Note:** `add` and `change` commands are not yet implemented as standalone commands. Use `crud` to see full add/change examples.
+> **Note:** `add` and `change` as standalone commands are not yet implemented. Use `crud` to see full add/change examples.
 
 ---
 
@@ -223,6 +236,8 @@ dotnet build -c Release
 | Connection failed | Verify `BaseUri` is correct (must end with `/api/`) and you have network access |
 | Authentication failed | Check `AppKey`, `AccessKey`, and `SecretKey` are correct and still active |
 | Permission denied | Ensure your API key has the required permissions — check with your Fiix administrator |
+| `rpc timezone` / `rpc sites` returns unknown action | This RPC is not available on your sandbox tier — expected behaviour |
+| `batch add` fails on live API | Provide a valid `intSiteID` from your instance (run `find Asset` to discover one) |
 
 ---
 

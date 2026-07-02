@@ -20,29 +20,33 @@ public static class DiagnosticsExample
         Console.WriteLine("\n=== Test 1: WorkOrder Serialization ===");
         SerializationDiagnostics.TestWorkOrderSerialization();
 
-        // Test 2: FindByIdRequest serialization
-        Console.WriteLine("\n=== Test 2: FindByIdRequest Serialization ===");
+        // Test 2: AddRequest serialization
+        Console.WriteLine("\n=== Test 2: AddRequest<Asset> Serialization ===");
+        SerializationDiagnostics.TestAddRequestSerialization();
+
+        // Test 3: FindByIdRequest serialization
+        Console.WriteLine("\n=== Test 3: FindByIdRequest Serialization ===");
         SerializationDiagnostics.TestFindByIdRequestSerialization();
 
-        // Test 3: Property naming
-        Console.WriteLine("\n=== Test 3: Property Naming Convention ===");
+        // Test 4: Property naming
+        Console.WriteLine("\n=== Test 4: Property Naming Convention ===");
         SerializationDiagnostics.TestPropertyNaming();
 
-        // Test 4: Complete request example
-        Console.WriteLine("\n=== Test 4: Complete Request Example ===");
-        SerializationDiagnostics.ShowCompleteRequestExample();
+        // Test 5: Complete request example
+        Console.WriteLine("\n=== Test 5: Complete Request Example ===");
+        await SerializationDiagnostics.ShowCompleteRequestExample();
 
-        // Test 5: Real client request (if credentials provided)
+        // Test 6: Real client request (if credentials provided)
         if (!string.IsNullOrEmpty(settings.AppKey) && 
             !string.IsNullOrEmpty(settings.AccessKey) &&
             settings.AppKey != "your-app-key")
         {
-            Console.WriteLine("\n=== Test 5: Real API Request Signing ===");
+            Console.WriteLine("\n=== Test 6: Real API Request Signing ===");
             await TestRealRequestSigningAsync(settings);
         }
         else
         {
-            Console.WriteLine("\n=== Test 5: Skipped (no real credentials) ===");
+            Console.WriteLine("\n=== Test 6: Skipped (no real credentials) ===");
         }
 
         Console.WriteLine(@"
