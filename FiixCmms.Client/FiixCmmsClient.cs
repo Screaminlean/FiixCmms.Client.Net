@@ -7,6 +7,7 @@ using FiixCmms.Client.Helpers;
 using FiixCmms.Client.Interfaces;
 using FiixCmms.Client.Models;
 using FiixCmms.Client.Transport;
+using Microsoft.Extensions.Http;
 
 namespace FiixCmms.Client;
 
@@ -34,7 +35,35 @@ public class FiixCmmsClient
     public Api.ClientVersion ClientVersion { get; set; } = new Api.ClientVersion { Major = 2, Minor = 3, Patch = 1 };
 
     /// <summary>
-    /// Initializes a new instance of the FiixCmmsClient class.
+    /// Initializes a new instance of <see cref="FiixCmmsClient"/> from <see cref="FiixCmmsOptions"/>.
+    /// This is the recommended constructor when using Microsoft DI — pair it with
+    /// <c>services.AddFiixClient()</c> so that the underlying <see cref="HttpClient"/> is
+    /// managed by <see cref="IHttpClientFactory"/> and connection pooling is handled correctly.
+    /// </summary>
+    /// <param name="options">Strongly-typed configuration (credentials, base URI, timeout).</param>
+    /// <param name="factory">
+    /// Optional factory. When provided the transport uses a pooled, named <see cref="HttpClient"/>;
+    /// when <c>null</c> a standalone <see cref="HttpClient"/> is created (fine for tests / console apps).
+    /// </param>
+    public FiixCmmsClient(FiixCmmsOptions options, IHttpClientFactory? factory = null)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        if (string.IsNullOrWhiteSpace(options.AppKey))    throw new ArgumentException("AppKey is required.",    nameof(options));
+        if (string.IsNullOrWhiteSpace(options.AccessKey)) throw new ArgumentException("AccessKey is required.", nameof(options));
+        if (string.IsNullOrWhiteSpace(options.SecretKey)) throw new ArgumentException("SecretKey is required.", nameof(options));
+        if (string.IsNullOrWhiteSpace(options.BaseUri))   throw new ArgumentException("BaseUri is required.",   nameof(options));
+
+        _credentials = new BasicCredentials(options.AppKey, options.AccessKey, options.SecretKey);
+        _baseUri = options.BaseUri;
+        _transport = factory is not null
+            ? new HttpTransport(factory)
+            : new HttpTransport();
+        _format = new JsonFormat();
+        _currentRequestId = 0;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of <see cref="FiixCmmsClient"/>.
     /// </summary>
     /// <param name="credentials">Credentials for API authentication.</param>
     /// <param name="baseUri">Base URI for the API endpoint.</param>

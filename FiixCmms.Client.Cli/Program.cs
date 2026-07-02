@@ -54,6 +54,10 @@ try
             await TestConnection.RunAsync(settings);
             break;
 
+        case "test-di":
+            await TestDiConnection.RunAsync(settings);
+            break;
+
         case "diagnostics":
             await DiagnosticsExample.RunAsync(settings);
             break;
