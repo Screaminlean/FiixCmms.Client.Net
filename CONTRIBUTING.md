@@ -42,13 +42,18 @@ Follow the Contributor Covenant Code of Conduct: be respectful, inclusive, and c
 - Point the client to http://localhost:PORT in test configuration.
 
 ## CI and publishing
-- CI already builds and publishes to NuGet using the trusted publisher policy.
+- The publish workflow (`.github/workflows/publish.yml`) runs on every `v*` tag push.
+- It builds for **net8** and **net10**, packs the NuGet package, creates a **GitHub Release** with the `.nupkg` and binary ZIP attached, then publishes to NuGet.org via **OIDC Trusted Publishing** (`NuGet/login@v1`) — no API key stored in secrets.
 - Do not modify the publishing workflow unless you understand the trusted publisher configuration.
 - Release tagging process:
-  - Create a tag matching semantic versioning, e.g., v1.0.1-rc1.
-  - Update CHANGELOG.md with the release section and date.
-  - Push the tag to GitHub to trigger any release automation.
-- If you need to attach artifacts to GitHub Releases, add release notes to the tag and create the Release in GitHub.
+  - Update `CHANGELOG.md` with the new release section and date.
+  - Bump `<Version>` in `FiixCmms.Client/FiixCmms.Client.csproj`.
+  - Commit and push, then create and push the tag:
+    ```
+    git tag v1.0.1-rc1
+    git push origin v1.0.1-rc1
+    ```
+  - The workflow creates the GitHub Release and attaches artifacts automatically.
 
 ## Security
 - Do not commit secrets or credentials. Use environment variables or GitHub Secrets for CI.

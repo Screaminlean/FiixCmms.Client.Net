@@ -12,7 +12,7 @@ A .NET 8 / .NET 10 client library for the [Fiix CMMS API](https://fiixlabs.githu
 
 | Project | Build | NuGet |
 |---------|-------|-------|
-| `FiixCmms.Client` | [![Build FiixCmms.Client](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml) | [![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/) |
+| `FiixCmms.Client` | [![net8](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net8.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net8.yml) [![net10](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net10.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net10.yml) | [![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/) |
 | `FiixCmms.Client.Cli` | [![Build FiixCmms.Client.Cli](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-cli.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-cli.yml) | — |
 | `FiixCmms.MockApi` | [![Build FiixCmms.MockApi](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-mockapi.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-mockapi.yml) | — |
 
@@ -690,9 +690,12 @@ The implementation has been verified against the official Fiix API documentation
 
 ## CI/CD & Release
 
-Packages are published to [NuGet.org](https://www.nuget.org/packages/FiixCmms.Client) automatically via **GitHub Actions using NuGet Trusted Publishing (OIDC)** — no API keys are stored in the repository.
+Pushing a `v*` tag triggers the publish workflow (`.github/workflows/publish.yml`) which:
 
-The workflow is triggered by a version tag push:
+1. Sets up .NET 8 and .NET 10 SDKs
+2. Builds and packs `FiixCmms.Client`
+3. Creates a **GitHub Release** for the tag and attaches the `.nupkg` and a binary ZIP as release artifacts
+4. Publishes the package to **NuGet.org** via `NuGet/login@v1` (OIDC Trusted Publishing — no stored API key)
 
 ```bash
 # commit and push all changes first
@@ -704,8 +707,6 @@ git push
 git tag v1.0.1-rc1
 git push origin v1.0.1-rc1
 ```
-
-GitHub Actions will then build, pack, and publish `FiixCmms.Client` to NuGet automatically.
 
 > **Prerequisite:** NuGet.org Trusted Publisher must be configured for this repository under your NuGet account (`Screaminlean/FiixCmms.Client.Net`). An environment name is optional but recommended for RC and stable releases (e.g. `release`).
 

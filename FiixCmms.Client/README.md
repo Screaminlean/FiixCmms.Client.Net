@@ -4,7 +4,8 @@
 
 # Fiix CMMS .NET Client
 
-[![Build FiixCmms.Client](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml)
+[![Build net8](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net8.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net8.yml)
+[![Build net10](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net10.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net10.yml)
 [![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/)
 
 A .NET 8 / .NET 10 client library for interacting with the [Fiix CMMS API](https://fiixlabs.github.io/api-documentation/). Provides a strongly-typed, async interface for CRUD, RPC, and Batch operations.
@@ -59,7 +60,8 @@ See: [Don't Block on Async Code](https://blog.stephencleary.com/2012/07/dont-blo
 ### NuGet (recommended)
 
 [![NuGet](https://img.shields.io/nuget/v/FiixCmms.Client)](https://www.nuget.org/packages/FiixCmms.Client/)
-[![Build FiixCmms.Client](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client.yml)
+[![Build net8](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net8.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net8.yml)
+[![Build net10](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net10.yml/badge.svg)](https://github.com/Screaminlean/FiixCmms.Client.Net/actions/workflows/build-client-net10.yml)
 
 ```bash
 dotnet add package FiixCmms.Client
@@ -597,7 +599,10 @@ if (response.Error == null) { ... }
 
 ## Release
 
-Packages are published to [NuGet.org](https://www.nuget.org/packages/FiixCmms.Client) automatically via GitHub Actions using **NuGet Trusted Publishing (OIDC)**. Pushing a `v*` tag (e.g. `v1.0.1-rc1`) triggers the workflow — no API keys required.
+Pushing a `v*` tag (e.g. `v1.0.1-rc1`) triggers `.github/workflows/publish.yml` which:
+- Builds and packs the library targeting **net8** and **net10**
+- Creates a **GitHub Release** and attaches the `.nupkg` and binary ZIP as artifacts
+- Publishes to **NuGet.org** via OIDC Trusted Publishing (`NuGet/login@v1`) — no stored API key required
 
 See [CHANGELOG.md](../CHANGELOG.md) for release history and [CONTRIBUTING.md](../CONTRIBUTING.md) for the full release and contribution workflow.
 
