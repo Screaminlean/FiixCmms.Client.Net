@@ -9,17 +9,29 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
-      id-token: write   # Required for NuGet Trusted Publishing (OIDC)
-      contents: read
-    
+      id-token: write
+      contents: write
+
+    env:
+      INCLUDE_SYMBOLS: 'false'    # keep false for now
+      INCLUDE_BINARIES: 'true'    # set to true to produce and upload a build ZIP
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup .NET
+      - name: Setup .NET 8
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '8.0.x'
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.100'   # match the SDK version in your global.json
+
+      - name: Dotnet info (diagnostic)
+        run: dotnet --info
 
       - name: Restore Dependencies
         run: dotnet restore
@@ -29,6 +41,40 @@ jobs:
 
       - name: Pack
         run: dotnet pack FiixCmms.Client/FiixCmms.Client.csproj -c Release --no-build -o ./artifacts
+
+      - name: Create build ZIP
+        if: ${{ env.INCLUDE_BINARIES == 'true' }}
+        run: |
+          mkdir -p ./artifacts/zip
+          cp -r FiixCmms.Client/bin/Release/net8 ./artifacts/zip/net8 || true
+          cp -r FiixCmms.Client/bin/Release/net10 ./artifacts/zip/net10 || true
+          # include XML docs if present
+          find FiixCmms.Client/bin/Release -type f \( -name "*.dll" -o -name "*.xml" \) -exec cp --parents {} ./artifacts/zip/ \; || true
+          cd ./artifacts && zip -r FiixCmms.Client.Net-${{ github.ref_name }}-binaries.zip zip
+
+      - name: List artifacts (diagnostic)
+        run: ls -la ./artifacts || true
+
+      - name: Create GitHub Release
+        id: create_release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          body: |
+            Release for ${{ github.ref_name }}.
+            See CHANGELOG.md for details.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload artifacts to Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            ./artifacts/*.nupkg
+            ./artifacts/*.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: NuGet login (OIDC)
         uses: NuGet/login@v1
