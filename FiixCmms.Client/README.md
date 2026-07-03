@@ -597,7 +597,9 @@ if (response.Error == null) { ... }
 
 ## Release
 
-Pushing a `v*` tag (e.g. `v1.0.1-rc1`) triggers the workflow — no API keys required.
+Packages are published to [NuGet.org](https://www.nuget.org/packages/FiixCmms.Client) automatically via GitHub Actions using **NuGet Trusted Publishing (OIDC)**. Pushing a `v*` tag (e.g. `v1.0.1-rc1`) triggers the workflow — no API keys required.
+
+See [CHANGELOG.md](../CHANGELOG.md) for release history and [CONTRIBUTING.md](../CONTRIBUTING.md) for the full release and contribution workflow.
 
 ## License
 

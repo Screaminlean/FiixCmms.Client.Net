@@ -283,6 +283,14 @@ case "my-command":
 - [`../README.md`](../README.md) — Repository overview
 - [Official Fiix API Documentation](https://fiixlabs.github.io/api-documentation/)
 
+## Contributing
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for branch conventions, code style, and the PR checklist.
+
+## Changelog
+
+See [CHANGELOG.md](../CHANGELOG.md) for release history.
+
 ## License
 
 This project is licensed under the **Apache License 2.0**. See the [LICENSE](../LICENSE) file for the full text.

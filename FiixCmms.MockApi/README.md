@@ -119,6 +119,14 @@ The local file overrides the mock URL automatically — no code changes needed.
 | Batch rollback on failure | ❌ Each sub-request is independent | ✅ Transactional — one failure rolls back all |
 | Total record counts | ✅ Reflects seeded data size | ✅ Reflects live database |
 
+## Contributing
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for branch conventions, code style, and the PR checklist.
+
+## Changelog
+
+See [CHANGELOG.md](../CHANGELOG.md) for release history.
+
 ## License
 
 Apache License 2.0 — see [LICENSE](../LICENSE).

@@ -37,6 +37,8 @@ A .NET 8 / .NET 10 client library for the [Fiix CMMS API](https://fiixlabs.githu
 - [API Compatibility Notes](#api-compatibility-notes)
 - [CI/CD & Release](#cicd--release)
 - [Community & Support](#community--support)
+- [Contributing](#contributing)
+- [Changelog](#changelog)
 - [Resources](#resources)
 - [License](#license)
 
@@ -712,6 +714,14 @@ GitHub Actions will then build, pack, and publish `FiixCmms.Client` to NuGet aut
 ## Community & Support
 
 Have a question, found a bug, or want to share feedback? Open a thread in [GitHub Discussions](https://github.com/Screaminlean/FiixCmms.Client.Net/discussions).
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for branch conventions, code style, the release tagging process, and the PR checklist before opening a pull request.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for a full history of releases and notable changes.
 
 ## Resources
 
