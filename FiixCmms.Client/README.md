@@ -599,7 +599,7 @@ if (response.Error == null) { ... }
 
 ## Release
 
-Pushing a `v*` tag (e.g. `v1.0.1-rc1`) triggers `.github/workflows/publish.yml` which:
+Pushing a `v*` tag (e.g. `v1.0.1-rc2`) triggers `.github/workflows/publish.yml` which:
 - Builds and packs the library targeting **net8** and **net10**
 - Creates a **GitHub Release** and attaches the `.nupkg` and binary ZIP as artifacts
 - Publishes to **NuGet.org** via OIDC Trusted Publishing (`NuGet/login@v1`) — no stored API key required
