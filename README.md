@@ -8,6 +8,16 @@ A .NET 8 / .NET 10 client library for the [Fiix CMMS API](https://fiixlabs.githu
 
 > **Disclaimer:** This is an independent, community-built library. I am not affiliated with, employed by, or sponsored by [Fiix Software](https://www.fiixsoftware.com/) or [Rockwell Automation](https://www.rockwellautomation.com/). I receive no compensation of any kind for this project. I simply use Fiix at my workplace and built this library to make .NET integration easier for others in the same position. Fiix and Rockwell Automation are trademarks of their respective owners.
 
+## 🔑 Licensing & Commercial Use
+This project is dual-licensed under the **GNU General Public License v3 (GPLv3)**. 
+
+It is 100% free to use, modify, and distribute for open-source community projects. However, because GPLv3 is a strong copyleft license, any software that incorporates this library must also be open-sourced under the GPLv3. 
+
+**Enterprise & Commercial Use:** 
+If your organization integrates this library with proprietary internal backends, closed-source factory-floor systems (MES/ERP), or requires exemption from copyleft restrictions, you must acquire a **Commercial License**. 
+
+For corporate licensing terms and inquiries, please reach out via the project profile contact lines.
+
 ## Status
 
 | Project | Build | NuGet |
