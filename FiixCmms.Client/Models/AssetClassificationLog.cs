@@ -6,7 +6,7 @@ namespace FiixCmms.Client.Models;
 public partial class AssetClassificationLog : ClientCmmsDto
 {
     public long? Id { get; set; }
-    public DateTime? DtmDateApplied { get; set; }
+    public DateTime? DttDateApplied { get; set; }
     public long? IntAssetID { get; set; }
     public long? IntClassificationID { get; set; }
     public long? IntSiteID { get; set; }

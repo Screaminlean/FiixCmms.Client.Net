@@ -6,10 +6,10 @@ namespace FiixCmms.Client.Models;
 public partial class WorkOrder : ClientCmmsDto
 {
     public long? Id { get; set; }
-    public DateTime? DtmDateCompleted { get; set; }
-    public DateTime? DtmDateCreated { get; set; }
-    public DateTime? DtmDateLastModified { get; set; }
-    public DateTime? DtmSuggestedCompletionDate { get; set; }
+    public DateTime? DttDateCompleted { get; set; }
+    public DateTime? DttDateCreated { get; set; }
+    public DateTime? DttDateLastModified { get; set; }
+    public DateTime? DttSuggestedCompletionDate { get; set; }
     public long? IntCompletedByUserID { get; set; }
     public long? IntMaintenanceTypeID { get; set; }
     public long? IntPriorityID { get; set; }

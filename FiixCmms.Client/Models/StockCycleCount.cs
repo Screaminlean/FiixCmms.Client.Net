@@ -7,7 +7,7 @@ public partial class StockCycleCount : ClientCmmsDto
 {
     public long? Id { get; set; }
     public double? DblPrice { get; set; }
-    public DateTime? DtmDateCounted { get; set; }
+    public DateTime? DttDateCounted { get; set; }
     public long? IntCountedBy { get; set; }
     public long? IntCycleCountID { get; set; }
     public long? IntStockID { get; set; }

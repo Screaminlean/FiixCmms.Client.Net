@@ -14,8 +14,8 @@ public partial class GHGCalcAsset : ClientCmmsDto
     public double? DblFuelAmount { get; set; }
     public double? DblHeatSteamAmount { get; set; }
     public double? DblResult { get; set; }
-    public DateTime? DtmDateEnd { get; set; }
-    public DateTime? DtmDateStart { get; set; }
+    public DateTime? DttDateEnd { get; set; }
+    public DateTime? DttDateStart { get; set; }
     public string? StrDistanceUnit { get; set; }
     public string? StrElectricityUnit { get; set; }
     public string? StrFuelUnit { get; set; }

@@ -6,11 +6,11 @@ namespace FiixCmms.Client.Models;
 public partial class MoveBack : ClientCmmsDto
 {
     public long? Id { get; set; }
-    public DateTime? DtmDateCanceled { get; set; }
-    public DateTime? DtmDateConfirmed { get; set; }
-    public DateTime? DtmDateCreated { get; set; }
-    public DateTime? DtmDateRequested { get; set; }
-    public DateTime? DtmMoveBackDate { get; set; }
+    public DateTime? DttDateCanceled { get; set; }
+    public DateTime? DttDateConfirmed { get; set; }
+    public DateTime? DttDateCreated { get; set; }
+    public DateTime? DttDateRequested { get; set; }
+    public DateTime? DttMoveBackDate { get; set; }
     public long? IntConfirmedByID { get; set; }
     public long? IntFromSiteID { get; set; }
     public long? IntMoveStatusID { get; set; }

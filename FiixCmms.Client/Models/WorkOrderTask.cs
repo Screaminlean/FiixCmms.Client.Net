@@ -8,8 +8,8 @@ public partial class WorkOrderTask : ClientCmmsDto
     public long? Id { get; set; }
     public double? DblTimeEstimatedHours { get; set; }
     public double? DblTimeSpentHours { get; set; }
-    public DateTime? DtmDateCompleted { get; set; }
-    public DateTime? DtmStartDate { get; set; }
+    public DateTime? DttDateCompleted { get; set; }
+    public DateTime? DttStartDate { get; set; }
     public long? IntAssetID { get; set; }
     public long? IntAssignedToUserID { get; set; }
     public long? IntCompletedByUserID { get; set; }

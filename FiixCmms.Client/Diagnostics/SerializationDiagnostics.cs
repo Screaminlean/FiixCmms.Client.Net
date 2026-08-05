@@ -27,7 +27,7 @@ public static class SerializationDiagnostics
             IntSiteID = 1,
             IntPriorityID = 2,
             IntWorkOrderStatusID = 1,
-            DtmDateCreated = DateTime.UtcNow
+            DttDateCreated = DateTime.UtcNow
         };
 
         var format = new JsonFormat();
@@ -114,7 +114,7 @@ public static class SerializationDiagnostics
             { "StrName", "strName" },
             { "IntSiteID", "intSiteID" },
             { "BolIsOnline", "bolIsOnline" },
-            { "DtmDateCreated", "dtmDateCreated" },
+            { "DttDateCreated", "dttDateCreated" },
             { "QtyStockCount", "qtyStockCount" },
             { "Id", "id" }
         };

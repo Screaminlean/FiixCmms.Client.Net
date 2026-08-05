@@ -6,7 +6,7 @@ namespace FiixCmms.Client.Models;
 public partial class AssetUser : ClientCmmsDto
 {
     public long? Id { get; set; }
-    public DateTime? DtmDateAdded { get; set; }
+    public DateTime? DttDateAdded { get; set; }
     public long? IntAssetID { get; set; }
     public long? IntAssetUserTypeID { get; set; }
     public long? IntUserID { get; set; }
