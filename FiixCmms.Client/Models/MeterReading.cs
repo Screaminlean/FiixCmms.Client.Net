@@ -7,7 +7,7 @@ public partial class MeterReading : ClientCmmsDto
 {
     public long? Id { get; set; }
     public double? DblMeterReading { get; set; }
-    public DateTime? DtmDateSubmitted { get; set; }
+    public DateTime? DttDateSubmitted { get; set; }
     public long? IntAssetID { get; set; }
     public long? IntMeterReadingUnitsID { get; set; }
     public long? IntSubmittedByUserID { get; set; }

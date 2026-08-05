@@ -6,8 +6,8 @@ namespace FiixCmms.Client.Models;
 public partial class Receipt : ClientCmmsDto
 {
     public long? Id { get; set; }
-    public DateTime? DtmDateOrdered { get; set; }
-    public DateTime? DtmDateReceived { get; set; }
+    public DateTime? DttDateOrdered { get; set; }
+    public DateTime? DttDateReceived { get; set; }
     public long? IntCode { get; set; }
     public long? IntPurchaseCurrencyID { get; set; }
     public long? IntPurchaseOrderID { get; set; }

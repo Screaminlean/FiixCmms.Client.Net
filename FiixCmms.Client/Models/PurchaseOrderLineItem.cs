@@ -13,8 +13,8 @@ public partial class PurchaseOrderLineItem : ClientCmmsDto
     public double? DblTaxRate { get; set; }
     public double? DblTotalPrice { get; set; }
     public double? DblUnitPrice { get; set; }
-    public DateTime? DtmDateCreated { get; set; }
-    public DateTime? DtmRequiredByDate { get; set; }
+    public DateTime? DttDateCreated { get; set; }
+    public DateTime? DttRequiredByDate { get; set; }
     public long? IntAccountID { get; set; }
     public long? IntAssetID { get; set; }
     public long? IntChargeDepartmentID { get; set; }

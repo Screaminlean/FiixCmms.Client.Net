@@ -7,8 +7,8 @@ public partial class AssetOfflineTracker : ClientCmmsDto
 {
     public long? Id { get; set; }
     public double? DblProductionHoursAffected { get; set; }
-    public DateTime? DtmOffLineTo { get; set; }
-    public DateTime? DtmOfflineFrom { get; set; }
+    public DateTime? DttOffLineTo { get; set; }
+    public DateTime? DttOfflineFrom { get; set; }
     public long? IntAssetID { get; set; }
     public long? IntReasonOfflineID { get; set; }
     public long? IntReasonOnlineID { get; set; }

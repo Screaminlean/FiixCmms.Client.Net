@@ -8,7 +8,7 @@ public partial class ReceiptLineItem : ClientCmmsDto
     public long? Id { get; set; }
     public double? DblPurchasePricePerUnit { get; set; }
     public double? DblPurchasePriceTotal { get; set; }
-    public DateTime? DtmDateExpiryOfInventoryItems { get; set; }
+    public DateTime? DttDateExpiryOfInventoryItems { get; set; }
     public long? IntAssetID { get; set; }
     public long? IntParentReceiptLineItemID { get; set; }
     public long? IntPurchaseOrderLineItemID { get; set; }

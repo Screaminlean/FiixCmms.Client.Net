@@ -15,8 +15,8 @@ public partial class CycleCount : ClientCmmsDto
     public double? DblNetVariance { get; set; }
     public double? DblTotalValueCounted { get; set; }
     public double? DblTotalValueExpected { get; set; }
-    public DateTime? DtmCompleted { get; set; }
-    public DateTime? DtmCreated { get; set; }
+    public DateTime? DttCompleted { get; set; }
+    public DateTime? DttCreated { get; set; }
     public long? IntCompletedBy { get; set; }
     public long? IntCreatedBy { get; set; }
     public long? IntSiteID { get; set; }

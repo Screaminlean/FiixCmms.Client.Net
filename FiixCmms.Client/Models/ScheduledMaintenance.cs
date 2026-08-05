@@ -7,8 +7,8 @@ public partial class ScheduledMaintenance : ClientCmmsDto
 {
     public long? Id { get; set; }
     public double? DblSuggestedTime { get; set; }
-    public DateTime? DtmCreateDate { get; set; }
-    public DateTime? DtmUpdatedDate { get; set; }
+    public DateTime? DttCreateDate { get; set; }
+    public DateTime? DttUpdatedDate { get; set; }
     public long? IntMaintenanceTypeID { get; set; }
     public long? IntPriorityID { get; set; }
     public long? IntProjectID { get; set; }

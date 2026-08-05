@@ -11,8 +11,8 @@ public partial class MoveAsset : ClientCmmsDto
     public long? BolPending { get; set; }
     public long? BolSetOffline { get; set; }
     public long? BolSetOnline { get; set; }
-    public DateTime? DtmDateReturned { get; set; }
-    public DateTime? DtmReturnDate { get; set; }
+    public DateTime? DttDateReturned { get; set; }
+    public DateTime? DttReturnDate { get; set; }
     public long? IntAssetID { get; set; }
     public long? IntMoveID { get; set; }
     public long? IntMovedFromID { get; set; }

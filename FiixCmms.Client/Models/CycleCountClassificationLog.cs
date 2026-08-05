@@ -6,7 +6,7 @@ namespace FiixCmms.Client.Models;
 public partial class CycleCountClassificationLog : ClientCmmsDto
 {
     public long? Id { get; set; }
-    public DateTime? DtmDateApplied { get; set; }
+    public DateTime? DttDateApplied { get; set; }
     public long? IntSiteID { get; set; }
 }
 
